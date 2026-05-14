@@ -1,9 +1,9 @@
-"use client";;
-import React, { useState,useMemo, useRef, useEffect } from "react";
+"use client";
+import React, { useState, useMemo, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link, useNavigate } from "react-router-dom";
 import { cn } from "@/lib/utils";
-import GitEventLogo from '../GitEventLogo';
+import GitEventLogo from "../GitEventLogo";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useAuth } from "../../context/AuthContext";
 
@@ -18,10 +18,12 @@ export const CanvasRevealEffect = ({
   showGradient = true,
 
   // This controls the direction
-  reverse = false
+  reverse = false,
 }) => {
   return (
-    <div className={cn("h-full relative w-full", containerClassName)}> {/* Removed bg-white */}
+    <div className={cn("h-full relative w-full", containerClassName)}>
+      {" "}
+      {/* Removed bg-white */}
       <div className="h-full w-full">
         <DotMatrix
           colors={colors ?? [[0, 255, 255]]}
@@ -31,20 +33,20 @@ export const CanvasRevealEffect = ({
           }
           // Pass reverse state and speed via string flags in the empty shader prop
           shader={`
-            ${reverse ? 'u_reverse_active' : 'false'}_;
+            ${reverse ? "u_reverse_active" : "false"}_;
             animation_speed_factor_${animationSpeed.toFixed(1)}_;
           `}
-          center={["x", "y"]} />
+          center={["x", "y"]}
+        />
       </div>
       {showGradient && (
         // Adjust gradient colors if needed based on background (was bg-white, now likely uses containerClassName bg)
         // Example assuming a dark background like the SignInPage uses:
-         (<div className="absolute inset-0 bg-gradient-to-t from-black to-transparent" />)
+        <div className="absolute inset-0 bg-gradient-to-t from-black to-transparent" />
       )}
     </div>
   );
 };
-
 
 const DotMatrix = ({
   colors = [[0, 0, 0]],
@@ -197,16 +199,12 @@ const DotMatrix = ({
             fragColor.rgb *= fragColor.a; // Premultiply alpha
         }`}
       uniforms={uniforms}
-      maxFps={60} />
+      maxFps={60}
+    />
   );
 };
 
-
-const ShaderMaterial = ({
-  source,
-  uniforms,
-  maxFps = 60
-}) => {
+const ShaderMaterial = ({ source, uniforms, maxFps = 60 }) => {
   const { size } = useThree();
   const ref = useRef(null);
   let lastFrameTime = 0;
@@ -246,8 +244,7 @@ const ShaderMaterial = ({
           break;
         case "uniform3fv":
           preparedUniforms[uniformName] = {
-            value: uniform.value.map((v) =>
-              new THREE.Vector3().fromArray(v)),
+            value: uniform.value.map((v) => new THREE.Vector3().fromArray(v)),
             type: "3fv",
           };
           break;
@@ -317,7 +314,7 @@ const Shader = ({ source, uniforms, maxFps = 60 }) => {
 
 function MiniNavbar() {
   const [isOpen, setIsOpen] = useState(false);
-  const [headerShapeClass, setHeaderShapeClass] = useState('rounded-full');
+  const [headerShapeClass, setHeaderShapeClass] = useState("rounded-full");
   const shapeTimeoutRef = useRef(null);
 
   const toggleMenu = () => {
@@ -330,10 +327,10 @@ function MiniNavbar() {
     }
 
     if (isOpen) {
-      setHeaderShapeClass('rounded-xl');
+      setHeaderShapeClass("rounded-xl");
     } else {
       shapeTimeoutRef.current = setTimeout(() => {
-        setHeaderShapeClass('rounded-full');
+        setHeaderShapeClass("rounded-full");
       }, 300);
     }
 
@@ -348,34 +345,37 @@ function MiniNavbar() {
 
   const navigate = useNavigate();
   const { login } = useAuth();
-  
+
   const navLinksData = [
-    { label: 'About Us', href: '/#about', anchor: true },
-    { label: 'Contact', href: '/#contact', anchor: true },
+    { label: "About Us", href: "/#about", anchor: true },
+    { label: "Contact", href: "/#contact", anchor: true },
   ];
 
   const loginButtonElement = (
     <button
-      onClick={() => navigate('/login')}
-      className="px-4 py-2 sm:px-3 text-xs sm:text-sm border border-[#333] bg-[rgba(31,31,31,0.62)] text-gray-300 rounded-full hover:border-white/50 hover:text-white transition-colors duration-200 w-full sm:w-auto">
+      onClick={() => navigate("/login")}
+      className="px-4 py-2 sm:px-3 text-xs sm:text-sm border border-[#333] bg-[rgba(31,31,31,0.62)] text-gray-300 rounded-full hover:border-white/50 hover:text-white transition-colors duration-200 w-full sm:w-auto"
+    >
       LogIn
     </button>
   );
 
   const signupButtonElement = (
     <div className="relative group w-full sm:w-auto">
-       <div
-         className="absolute inset-0 -m-2 rounded-full
+      <div
+        className="absolute inset-0 -m-2 rounded-full
                        hidden sm:block
                        bg-gray-100
                        opacity-40 filter blur-lg pointer-events-none
                        transition-all duration-300 ease-out
-                       group-hover:opacity-60 group-hover:blur-xl group-hover:-m-3"></div>
-       <button
-         onClick={() => navigate('/login?signup=true')}
-         className="relative z-10 px-4 py-2 sm:px-3 text-xs sm:text-sm font-semibold text-black bg-gradient-to-br from-gray-100 to-gray-300 rounded-full hover:from-gray-200 hover:to-gray-400 transition-all duration-200 w-full sm:w-auto">
-         Signup
-       </button>
+                       group-hover:opacity-60 group-hover:blur-xl group-hover:-m-3"
+      ></div>
+      <button
+        onClick={() => navigate("/login?signup=true")}
+        className="relative z-10 px-4 py-2 sm:px-3 text-xs sm:text-sm font-semibold text-black bg-gradient-to-br from-gray-100 to-gray-300 rounded-full hover:from-gray-200 hover:to-gray-400 transition-all duration-200 w-full sm:w-auto"
+      >
+        Signup
+      </button>
     </div>
   );
 
@@ -387,24 +387,31 @@ function MiniNavbar() {
                          ${headerShapeClass}
                          border border-[#333] bg-[#1f1f1f57]
                          w-[calc(100%-2rem)] sm:w-auto
-                         transition-[border-radius] duration-0 ease-in-out`}>
+                         transition-[border-radius] duration-0 ease-in-out`}
+    >
       <div className="flex items-center justify-between w-full gap-x-6 sm:gap-x-8">
-        <div className="flex items-center">
-           {logoElement}
-        </div>
+        <div className="flex items-center">{logoElement}</div>
 
         <nav className="hidden sm:flex items-center space-x-6 text-sm">
-          {navLinksData.map((link) => (
-            link.anchor
-              ? <a
-                  key={link.href}
-                  href={link.href}
-                  className="text-gray-300 hover:text-white transition-colors font-medium"
-                >{link.label}</a>
-              : <Link key={link.href} to={link.href} className="text-gray-300 hover:text-white transition-colors font-medium">
-                  {link.label}
-                </Link>
-          ))}
+          {navLinksData.map((link) =>
+            link.anchor ? (
+              <a
+                key={link.href}
+                href={link.href}
+                className="text-gray-300 hover:text-white transition-colors font-medium"
+              >
+                {link.label}
+              </a>
+            ) : (
+              <Link
+                key={link.href}
+                to={link.href}
+                className="text-gray-300 hover:text-white transition-colors font-medium"
+              >
+                {link.label}
+              </Link>
+            ),
+          )}
         </nav>
 
         <div className="hidden sm:flex items-center gap-2 sm:gap-3">
@@ -415,49 +422,67 @@ function MiniNavbar() {
         <button
           className="sm:hidden flex items-center justify-center w-8 h-8 text-gray-300 focus:outline-none"
           onClick={toggleMenu}
-          aria-label={isOpen ? 'Close Menu' : 'Open Menu'}>
+          aria-label={isOpen ? "Close Menu" : "Open Menu"}
+        >
           {isOpen ? (
-              <svg
-                className="w-6 h-6"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-                xmlns="http://www.w3.org/2000/svg"><path
+            <svg
+              className="w-6 h-6"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 strokeWidth="2"
-                d="M6 18L18 6M6 6l12 12"></path></svg>
+                d="M6 18L18 6M6 6l12 12"
+              ></path>
+            </svg>
           ) : (
-              <svg
-                className="w-6 h-6"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-                xmlns="http://www.w3.org/2000/svg"><path
+            <svg
+              className="w-6 h-6"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 strokeWidth="2"
-                d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                d="M4 6h16M4 12h16M4 18h16"
+              ></path>
+            </svg>
           )}
         </button>
       </div>
       <div
         className={`sm:hidden flex flex-col items-center w-full transition-all ease-in-out duration-300 overflow-hidden
-                         ${isOpen ? 'max-h-[1000px] opacity-100 pt-4' : 'max-h-0 opacity-0 pt-0 pointer-events-none'}`}>
+                         ${isOpen ? "max-h-[1000px] opacity-100 pt-4" : "max-h-0 opacity-0 pt-0 pointer-events-none"}`}
+      >
         <nav className="flex flex-col items-center space-y-4 text-base w-full">
-          {navLinksData.map((link) => (
-            link.anchor
-              ? <a key={link.href} href={link.href}
-                  onClick={() => setIsOpen(false)}
-                  className="text-gray-300 hover:text-white transition-colors w-full text-center">
-                  {link.label}
-                </a>
-              : <Link key={link.href} to={link.href}
-                  onClick={() => setIsOpen(false)}
-                  className="text-gray-300 hover:text-white transition-colors w-full text-center">
-                  {link.label}
-                </Link>
-          ))}
+          {navLinksData.map((link) =>
+            link.anchor ? (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={() => setIsOpen(false)}
+                className="text-gray-300 hover:text-white transition-colors w-full text-center"
+              >
+                {link.label}
+              </a>
+            ) : (
+              <Link
+                key={link.href}
+                to={link.href}
+                onClick={() => setIsOpen(false)}
+                className="text-gray-300 hover:text-white transition-colors w-full text-center"
+              >
+                {link.label}
+              </Link>
+            ),
+          )}
         </nav>
         <div className="flex flex-col items-center space-y-4 mt-4 w-full">
           {loginButtonElement}
@@ -468,9 +493,7 @@ function MiniNavbar() {
   );
 }
 
-export const SignInPage = ({
-  className
-}) => {
+export const SignInPage = ({ className }) => {
   const navigate = useNavigate();
   const { login } = useAuth();
   const [isSignup, setIsSignup] = useState(false);
@@ -505,30 +528,30 @@ export const SignInPage = ({
       const newCode = [...code];
       newCode[index] = value;
       setCode(newCode);
-      
+
       // Focus next input if value is entered
       if (value && index < 5) {
         codeInputRefs.current[index + 1]?.focus();
       }
-      
+
       // Check if code is complete
       if (index === 5 && value) {
-        const isComplete = newCode.every(digit => digit.length === 1);
+        const isComplete = newCode.every((digit) => digit.length === 1);
         if (isComplete) {
           // First show the new reverse canvas
           setReverseCanvasVisible(true);
-          
+
           // Then hide the original canvas after a small delay
           setTimeout(() => {
             setInitialCanvasVisible(false);
           }, 50);
-          
+
           // Transition to success screen after animation
           setTimeout(() => {
             setStep("success");
             setTimeout(() => {
-              login(email, 'student');
-              navigate('/home');
+              login(email, "student");
+              navigate("/home");
             }, 1500);
           }, 2000);
         }
@@ -552,7 +575,11 @@ export const SignInPage = ({
 
   return (
     <div
-      className={cn("flex w-[100%] flex-col min-h-screen bg-black relative", className)}>
+      className={cn(
+        "flex w-[100%] flex-col min-h-screen bg-black relative",
+        className,
+      )}
+    >
       <div className="absolute inset-0 z-0">
         {/* Initial canvas (forward animation) */}
         {initialCanvasVisible && (
@@ -565,10 +592,11 @@ export const SignInPage = ({
                 [255, 255, 255],
               ]}
               dotSize={6}
-              reverse={false} />
+              reverse={false}
+            />
           </div>
         )}
-        
+
         {/* Reverse canvas (appears when code is complete) */}
         {reverseCanvasVisible && (
           <div className="absolute inset-0">
@@ -580,14 +608,13 @@ export const SignInPage = ({
                 [255, 255, 255],
               ]}
               dotSize={6}
-              reverse={true} />
+              reverse={true}
+            />
           </div>
         )}
-        
-        <div
-          className="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(0,0,0,1)_0%,_transparent_100%)]" />
-        <div
-          className="absolute top-0 left-0 right-0 h-1/3 bg-gradient-to-b from-black to-transparent" />
+
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(0,0,0,1)_0%,_transparent_100%)]" />
+        <div className="absolute top-0 left-0 right-0 h-1/3 bg-gradient-to-b from-black to-transparent" />
       </div>
       {/* Content Layer */}
       <div className="relative z-10 flex flex-col min-h-[100dvh]">
@@ -607,34 +634,50 @@ export const SignInPage = ({
                     animate={{ opacity: 1, x: 0 }}
                     exit={{ opacity: 0, x: -100 }}
                     transition={{ duration: 0.4, ease: "easeOut" }}
-                    className="space-y-6 text-center">
+                    className="space-y-6 text-center"
+                  >
                     <div className="space-y-1 mb-8">
-                      <h1
-                        className="text-[2.5rem] font-bold leading-[1.1] tracking-tight text-white">gitEvent</h1>
-                      <p className="text-[1.25rem] text-white/70 font-light">Sign in to discover, register, and host events</p>
+                      <h1 className="text-[2.5rem] font-bold leading-[1.1] tracking-tight text-white">
+                        gitEvent
+                      </h1>
+                      <p className="text-[1.25rem] text-white/70 font-light">
+                        Sign in to discover, register, and host events
+                      </p>
                     </div>
-                    
-                    
+
                     <div className="space-y-6">
                       <button
                         type="button"
-                        onClick={() => navigate('/login?signup=true')}
-                        className="backdrop-blur-[2px] w-full flex items-center justify-center gap-2 bg-white/5 hover:bg-white/10 text-white border border-white/10 rounded-full py-3 px-4 transition-colors">
+                        onClick={() => navigate("/login?signup=true")}
+                        className="backdrop-blur-[2px] w-full flex items-center justify-center gap-2 bg-white/5 hover:bg-white/10 text-white border border-white/10 rounded-full py-3 px-4 transition-colors"
+                      >
                         <svg viewBox="0 0 24 24" className="w-4 h-4">
-                          <path fill="#fff" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
-                          <path fill="#fff" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
-                          <path fill="#fff" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" />
-                          <path fill="#fff" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" />
+                          <path
+                            fill="#fff"
+                            d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+                          />
+                          <path
+                            fill="#fff"
+                            d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+                          />
+                          <path
+                            fill="#fff"
+                            d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
+                          />
+                          <path
+                            fill="#fff"
+                            d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
+                          />
                         </svg>
                         <span>Continue with Google</span>
                       </button>
-                      
+
                       <div className="flex items-center gap-4">
                         <div className="h-px bg-white/10 flex-1" />
                         <span className="text-white/40 text-sm">or</span>
                         <div className="h-px bg-white/10 flex-1" />
                       </div>
-                      
+
                       <form onSubmit={handleEmailSubmit} className="space-y-4">
                         <div className="space-y-3">
                           <input
@@ -643,13 +686,14 @@ export const SignInPage = ({
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
                             className="w-full backdrop-blur-[1px] text-white border border-white/10 rounded-full py-3 px-4 focus:outline-none focus:border-white/30 text-center bg-transparent"
-                            required />
-                          
+                            required
+                          />
+
                           <AnimatePresence>
                             {isSignup && (
                               <motion.div
                                 initial={{ opacity: 0, height: 0 }}
-                                animate={{ opacity: 1, height: 'auto' }}
+                                animate={{ opacity: 1, height: "auto" }}
                                 exit={{ opacity: 0, height: 0 }}
                                 className="space-y-3 overflow-hidden"
                               >
@@ -659,32 +703,37 @@ export const SignInPage = ({
                                   value={collegeId}
                                   onChange={(e) => setCollegeId(e.target.value)}
                                   className="w-full backdrop-blur-[1px] text-white border border-white/10 rounded-full py-3 px-4 focus:outline-none focus:border-white/30 text-center bg-transparent"
-                                  required={isSignup} />
+                                  required={isSignup}
+                                />
                                 <input
                                   type="text"
                                   placeholder="College Name"
                                   value={collegeName}
-                                  onChange={(e) => setCollegeName(e.target.value)}
+                                  onChange={(e) =>
+                                    setCollegeName(e.target.value)
+                                  }
                                   className="w-full backdrop-blur-[1px] text-white border border-white/10 rounded-full py-3 px-4 focus:outline-none focus:border-white/30 text-center bg-transparent"
-                                  required={isSignup} />
+                                  required={isSignup}
+                                />
                               </motion.div>
                             )}
                           </AnimatePresence>
                         </div>
-                        
+
                         <button
                           type="submit"
-                          className="w-full bg-white text-black font-semibold rounded-full py-3 hover:bg-gray-200 transition-colors">
+                          className="w-full bg-white text-black font-semibold rounded-full py-3 hover:bg-gray-200 transition-colors"
+                        >
                           {isSignup ? "Create Account" : "Continue"}
                         </button>
                       </form>
-                      
+
                       <div className="pt-2 space-y-2 text-center">
                         <p className="text-sm text-white/50">
-                          Don't have an account?{' '}
+                          Don't have an account?{" "}
                           <button
                             type="button"
-                            onClick={() => navigate('/login?signup=true')}
+                            onClick={() => navigate("/login?signup=true")}
                             className="text-white hover:text-white/80 font-medium underline underline-offset-2 transition-colors"
                           >
                             Sign up
@@ -692,19 +741,44 @@ export const SignInPage = ({
                         </p>
                       </div>
                     </div>
-                    
+
                     <p className="text-xs text-white/40 pt-10">
-                      By signing up, you agree to the <Link
-                      to="/"
-                      className="underline text-white/40 hover:text-white/60 transition-colors">MSA</Link>, <Link
-                      to="/"
-                      className="underline text-white/40 hover:text-white/60 transition-colors">Product Terms</Link>, <Link
-                      to="/"
-                      className="underline text-white/40 hover:text-white/60 transition-colors">Policies</Link>, <Link
-                      to="/"
-                      className="underline text-white/40 hover:text-white/60 transition-colors">Privacy Notice</Link>, and <Link
-                      to="/"
-                      className="underline text-white/40 hover:text-white/60 transition-colors">Cookie Notice</Link>.
+                      By signing up, you agree to the{" "}
+                      <Link
+                        to="/"
+                        className="underline text-white/40 hover:text-white/60 transition-colors"
+                      >
+                        MSA
+                      </Link>
+                      ,{" "}
+                      <Link
+                        to="/"
+                        className="underline text-white/40 hover:text-white/60 transition-colors"
+                      >
+                        Product Terms
+                      </Link>
+                      ,{" "}
+                      <Link
+                        to="/"
+                        className="underline text-white/40 hover:text-white/60 transition-colors"
+                      >
+                        Policies
+                      </Link>
+                      ,{" "}
+                      <Link
+                        to="/"
+                        className="underline text-white/40 hover:text-white/60 transition-colors"
+                      >
+                        Privacy Notice
+                      </Link>
+                      , and{" "}
+                      <Link
+                        to="/"
+                        className="underline text-white/40 hover:text-white/60 transition-colors"
+                      >
+                        Cookie Notice
+                      </Link>
+                      .
                     </p>
                   </motion.div>
                 ) : step === "code" ? (
@@ -714,16 +788,19 @@ export const SignInPage = ({
                     animate={{ opacity: 1, x: 0 }}
                     exit={{ opacity: 0, x: 100 }}
                     transition={{ duration: 0.4, ease: "easeOut" }}
-                    className="space-y-6 text-center">
+                    className="space-y-6 text-center"
+                  >
                     <div className="space-y-1">
-                      <h1
-                        className="text-[2.5rem] font-bold leading-[1.1] tracking-tight text-white">We sent you a code</h1>
-                      <p className="text-[1.25rem] text-white/50 font-light">Please enter it</p>
+                      <h1 className="text-[2.5rem] font-bold leading-[1.1] tracking-tight text-white">
+                        We sent you a code
+                      </h1>
+                      <p className="text-[1.25rem] text-white/50 font-light">
+                        Please enter it
+                      </p>
                     </div>
-                    
+
                     <div className="w-full">
-                      <div
-                        className="relative rounded-full py-4 px-5 border border-white/10 bg-transparent">
+                      <div className="relative rounded-full py-4 px-5 border border-white/10 bg-transparent">
                         <div className="flex items-center justify-center">
                           {code.map((digit, i) => (
                             <div key={i} className="flex items-center">
@@ -737,66 +814,100 @@ export const SignInPage = ({
                                   pattern="[0-9]*"
                                   maxLength={1}
                                   value={digit}
-                                  onChange={e => handleCodeChange(i, e.target.value)}
-                                  onKeyDown={e => handleKeyDown(i, e)}
+                                  onChange={(e) =>
+                                    handleCodeChange(i, e.target.value)
+                                  }
+                                  onKeyDown={(e) => handleKeyDown(i, e)}
                                   className="w-8 text-center text-xl bg-transparent text-white border-none focus:outline-none focus:ring-0 appearance-none"
-                                  style={{ caretColor: 'transparent' }} />
+                                  style={{ caretColor: "transparent" }}
+                                />
                                 {!digit && (
-                                  <div
-                                    className="absolute top-0 left-0 w-full h-full flex items-center justify-center pointer-events-none">
-                                    <span className="text-xl text-white">0</span>
+                                  <div className="absolute top-0 left-0 w-full h-full flex items-center justify-center pointer-events-none">
+                                    <span className="text-xl text-white">
+                                      0
+                                    </span>
                                   </div>
                                 )}
                               </div>
-                              {i < 5 && <span className="text-white/20 text-xl">|</span>}
+                              {i < 5 && (
+                                <span className="text-white/20 text-xl">|</span>
+                              )}
                             </div>
                           ))}
                         </div>
                       </div>
                     </div>
-                    
+
                     <div>
                       <motion.p
                         className="text-white/50 hover:text-white/70 transition-colors cursor-pointer text-sm"
                         whileHover={{ scale: 1.02 }}
-                        transition={{ duration: 0.2 }}>
+                        transition={{ duration: 0.2 }}
+                      >
                         Resend code
                       </motion.p>
                     </div>
-                    
+
                     <div className="flex w-full gap-3">
                       <motion.button
                         onClick={handleBackClick}
                         className="rounded-full bg-white text-black font-medium px-8 py-3 hover:bg-white/90 transition-colors w-[30%]"
                         whileHover={{ scale: 1.02 }}
                         whileTap={{ scale: 0.98 }}
-                        transition={{ duration: 0.2 }}>
+                        transition={{ duration: 0.2 }}
+                      >
                         Back
                       </motion.button>
                       <motion.button
                         className={`flex-1 rounded-full font-medium py-3 border transition-all duration-300 ${
-                          code.every(d => d !== "") 
-                          ? "bg-white text-black border-transparent hover:bg-white/90 cursor-pointer" 
-                          : "bg-[#111] text-white/50 border-white/10 cursor-not-allowed"
+                          code.every((d) => d !== "")
+                            ? "bg-white text-black border-transparent hover:bg-white/90 cursor-pointer"
+                            : "bg-[#111] text-white/50 border-white/10 cursor-not-allowed"
                         }`}
-                        disabled={!code.every(d => d !== "")}>
+                        disabled={!code.every((d) => d !== "")}
+                      >
                         Continue
                       </motion.button>
                     </div>
-                    
+
                     <div className="pt-16">
                       <p className="text-xs text-white/40">
-                        By signing up, you agree to the <Link
-                        to="/"
-                        className="underline text-white/40 hover:text-white/60 transition-colors">MSA</Link>, <Link
-                        to="/"
-                        className="underline text-white/40 hover:text-white/60 transition-colors">Product Terms</Link>, <Link
-                        to="/"
-                        className="underline text-white/40 hover:text-white/60 transition-colors">Policies</Link>, <Link
-                        to="/"
-                        className="underline text-white/40 hover:text-white/60 transition-colors">Privacy Notice</Link>, and <Link
-                        to="/"
-                        className="underline text-white/40 hover:text-white/60 transition-colors">Cookie Notice</Link>.
+                        By signing up, you agree to the{" "}
+                        <Link
+                          to="/"
+                          className="underline text-white/40 hover:text-white/60 transition-colors"
+                        >
+                          MSA
+                        </Link>
+                        ,{" "}
+                        <Link
+                          to="/"
+                          className="underline text-white/40 hover:text-white/60 transition-colors"
+                        >
+                          Product Terms
+                        </Link>
+                        ,{" "}
+                        <Link
+                          to="/"
+                          className="underline text-white/40 hover:text-white/60 transition-colors"
+                        >
+                          Policies
+                        </Link>
+                        ,{" "}
+                        <Link
+                          to="/"
+                          className="underline text-white/40 hover:text-white/60 transition-colors"
+                        >
+                          Privacy Notice
+                        </Link>
+                        , and{" "}
+                        <Link
+                          to="/"
+                          className="underline text-white/40 hover:text-white/60 transition-colors"
+                        >
+                          Cookie Notice
+                        </Link>
+                        .
                       </p>
                     </div>
                   </motion.div>
@@ -806,38 +917,45 @@ export const SignInPage = ({
                     initial={{ opacity: 0, y: 50 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.4, ease: "easeOut", delay: 0.3 }}
-                    className="space-y-6 text-center">
+                    className="space-y-6 text-center"
+                  >
                     <div className="space-y-1">
-                      <h1
-                        className="text-[2.5rem] font-bold leading-[1.1] tracking-tight text-white">You're in!</h1>
-                      <p className="text-[1.25rem] text-white/50 font-light">Welcome</p>
+                      <h1 className="text-[2.5rem] font-bold leading-[1.1] tracking-tight text-white">
+                        You're in!
+                      </h1>
+                      <p className="text-[1.25rem] text-white/50 font-light">
+                        Welcome
+                      </p>
                     </div>
-                    
+
                     <motion.div
                       initial={{ scale: 0.8, opacity: 0 }}
                       animate={{ scale: 1, opacity: 1 }}
                       transition={{ duration: 0.5, delay: 0.5 }}
-                      className="py-10">
-                      <div
-                        className="mx-auto w-16 h-16 rounded-full bg-gradient-to-br from-white to-white/70 flex items-center justify-center">
+                      className="py-10"
+                    >
+                      <div className="mx-auto w-16 h-16 rounded-full bg-gradient-to-br from-white to-white/70 flex items-center justify-center">
                         <svg
                           xmlns="http://www.w3.org/2000/svg"
                           className="h-8 w-8 text-black"
                           viewBox="0 0 20 20"
-                          fill="currentColor">
+                          fill="currentColor"
+                        >
                           <path
                             fillRule="evenodd"
                             d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                            clipRule="evenodd" />
+                            clipRule="evenodd"
+                          />
                         </svg>
                       </div>
                     </motion.div>
-                    
+
                     <motion.button
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
                       transition={{ delay: 1 }}
-                      className="w-full rounded-full bg-white text-black font-medium py-3 hover:bg-white/90 transition-colors">
+                      className="w-full rounded-full bg-white text-black font-medium py-3 hover:bg-white/90 transition-colors"
+                    >
                       Continue to Dashboard
                     </motion.button>
                   </motion.div>
@@ -845,78 +963,221 @@ export const SignInPage = ({
               </AnimatePresence>
             </div>
           </div>
-          
         </div>
       </div>
-      
+
       {/* ── About Section ─────────────────────────────────────────────── */}
-      <section id="about" className="relative z-10 py-24 border-t border-white/10 bg-black/20">
+      <section
+        id="about"
+        className="relative z-10 py-24 border-t border-white/10 bg-black/20"
+      >
         <div className="max-w-5xl mx-auto px-6">
           <div className="text-center max-w-3xl mx-auto space-y-6">
-            <h2 className="text-3xl font-bold text-white tracking-tight">Everything you need to experience campus life</h2>
+            <h2 className="text-3xl font-bold text-white tracking-tight">
+              Everything you need to experience campus life
+            </h2>
             <p className="text-white/60 text-lg leading-relaxed">
-              gitEvent is a central hub for all activities happening around the campus.
-              Whether you're looking for tech workshops, sports tournaments, or art festivals,
-              our platform makes it incredibly simple to discover and join events.
+              gitEvent is a central hub for all activities happening around the
+              campus. Whether you're looking for tech workshops, sports
+              tournaments, or art festivals, our platform makes it incredibly
+              simple to discover and join events.
             </p>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-12">
               {/* Card 1: Student Focus */}
               <div className="bg-transparent text-left">
                 <div className="w-20 h-20 bg-[#222222] rounded-[1.5rem] flex items-center justify-center mb-6 shadow-lg">
-                  <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <svg
+                    width="40"
+                    height="40"
+                    viewBox="0 0 40 40"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
                     {/* Cap Base */}
-                    <path d="M20 8L4 16L20 24L36 16L20 8Z" fill="#1A1A1A" stroke="#333333" strokeWidth="1.5" strokeLinejoin="round"/>
+                    <path
+                      d="M20 8L4 16L20 24L36 16L20 8Z"
+                      fill="#1A1A1A"
+                      stroke="#333333"
+                      strokeWidth="1.5"
+                      strokeLinejoin="round"
+                    />
                     {/* Cap Bottom */}
-                    <path d="M10 19.5V26C10 30 15 32 20 32C25 32 30 30 30 26V19.5" fill="#1A1A1A" stroke="#333333" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                    <path
+                      d="M10 19.5V26C10 30 15 32 20 32C25 32 30 30 30 26V19.5"
+                      fill="#1A1A1A"
+                      stroke="#333333"
+                      strokeWidth="1.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
                     {/* Tassel */}
-                    <path d="M20 16V22L16 28" stroke="#F5A623" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                    <circle cx="20" cy="16" r="2" fill="#F5A623"/>
-                    <path d="M14 28L18 28L16 34L14 28Z" fill="#F5A623"/>
+                    <path
+                      d="M20 16V22L16 28"
+                      stroke="#F5A623"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                    <circle cx="20" cy="16" r="2" fill="#F5A623" />
+                    <path d="M14 28L18 28L16 34L14 28Z" fill="#F5A623" />
                   </svg>
                 </div>
-                <h3 className="text-white text-lg font-semibold mb-3">Student Focus</h3>
-                <p className="text-[#888888] text-sm leading-relaxed">Designed specifically for the campus community, connecting students with clubs and organizations effortlessly.</p>
+                <h3 className="text-white text-lg font-semibold mb-3">
+                  Student Focus
+                </h3>
+                <p className="text-[#888888] text-sm leading-relaxed">
+                  Designed specifically for the campus community, connecting
+                  students with clubs and organizations effortlessly.
+                </p>
               </div>
 
               {/* Card 2: Instant Tickets */}
               <div className="bg-transparent text-left">
                 <div className="w-20 h-20 bg-[#222222] rounded-[1.5rem] flex items-center justify-center mb-6 shadow-lg">
-                  <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <svg
+                    width="40"
+                    height="40"
+                    viewBox="0 0 40 40"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
                     {/* Ticket Body */}
-                    <rect x="4" y="12" width="32" height="16" rx="2" fill="#FF6B8B"/>
+                    <rect
+                      x="4"
+                      y="12"
+                      width="32"
+                      height="16"
+                      rx="2"
+                      fill="#FF6B8B"
+                    />
                     {/* Edge Cutouts */}
-                    <circle cx="4" cy="20" r="3" fill="#222222"/>
-                    <circle cx="36" cy="20" r="3" fill="#222222"/>
+                    <circle cx="4" cy="20" r="3" fill="#222222" />
+                    <circle cx="36" cy="20" r="3" fill="#222222" />
                     {/* Ticket Lines */}
-                    <line x1="12" y1="12" x2="12" y2="28" stroke="#222222" strokeWidth="1" strokeDasharray="2 2"/>
-                    <line x1="28" y1="12" x2="28" y2="28" stroke="#222222" strokeWidth="1" strokeDasharray="2 2"/>
+                    <line
+                      x1="12"
+                      y1="12"
+                      x2="12"
+                      y2="28"
+                      stroke="#222222"
+                      strokeWidth="1"
+                      strokeDasharray="2 2"
+                    />
+                    <line
+                      x1="28"
+                      y1="12"
+                      x2="28"
+                      y2="28"
+                      stroke="#222222"
+                      strokeWidth="1"
+                      strokeDasharray="2 2"
+                    />
                     {/* Text / Inner Detail */}
-                    <rect x="14" y="15" width="12" height="10" rx="1" stroke="#222222" strokeWidth="1" fill="none"/>
-                    <path d="M16 18H24M16 22H24" stroke="#222222" strokeWidth="1.5" strokeLinecap="round"/>
+                    <rect
+                      x="14"
+                      y="15"
+                      width="12"
+                      height="10"
+                      rx="1"
+                      stroke="#222222"
+                      strokeWidth="1"
+                      fill="none"
+                    />
+                    <path
+                      d="M16 18H24M16 22H24"
+                      stroke="#222222"
+                      strokeWidth="1.5"
+                      strokeLinecap="round"
+                    />
                   </svg>
                 </div>
-                <h3 className="text-white text-lg font-semibold mb-3">Instant Tickets</h3>
-                <p className="text-[#888888] text-sm leading-relaxed">Register in one click and get a digital ticket with a scannable QR code delivered directly to your profile.</p>
+                <h3 className="text-white text-lg font-semibold mb-3">
+                  Instant Tickets
+                </h3>
+                <p className="text-[#888888] text-sm leading-relaxed">
+                  Register in one click and get a digital ticket with a
+                  scannable QR code delivered directly to your profile.
+                </p>
               </div>
 
               {/* Card 3: Host & Manage */}
               <div className="bg-transparent text-left">
                 <div className="w-20 h-20 bg-[#222222] rounded-[1.5rem] flex items-center justify-center mb-6 shadow-lg">
-                  <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <svg
+                    width="40"
+                    height="40"
+                    viewBox="0 0 40 40"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
                     {/* Background Grid */}
-                    <rect x="8" y="8" width="24" height="24" rx="2" fill="#FFFFFF"/>
-                    <line x1="8" y1="14" x2="32" y2="14" stroke="#E5E5E5" strokeWidth="1"/>
-                    <line x1="8" y1="20" x2="32" y2="20" stroke="#E5E5E5" strokeWidth="1"/>
-                    <line x1="8" y1="26" x2="32" y2="26" stroke="#E5E5E5" strokeWidth="1"/>
-                    
+                    <rect
+                      x="8"
+                      y="8"
+                      width="24"
+                      height="24"
+                      rx="2"
+                      fill="#FFFFFF"
+                    />
+                    <line
+                      x1="8"
+                      y1="14"
+                      x2="32"
+                      y2="14"
+                      stroke="#E5E5E5"
+                      strokeWidth="1"
+                    />
+                    <line
+                      x1="8"
+                      y1="20"
+                      x2="32"
+                      y2="20"
+                      stroke="#E5E5E5"
+                      strokeWidth="1"
+                    />
+                    <line
+                      x1="8"
+                      y1="26"
+                      x2="32"
+                      y2="26"
+                      stroke="#E5E5E5"
+                      strokeWidth="1"
+                    />
+
                     {/* Bars */}
-                    <rect x="12" y="18" width="4" height="14" rx="1" fill="#00C853"/>
-                    <rect x="18" y="22" width="4" height="10" rx="1" fill="#FF3D00"/>
-                    <rect x="24" y="12" width="4" height="20" rx="1" fill="#2962FF"/>
+                    <rect
+                      x="12"
+                      y="18"
+                      width="4"
+                      height="14"
+                      rx="1"
+                      fill="#00C853"
+                    />
+                    <rect
+                      x="18"
+                      y="22"
+                      width="4"
+                      height="10"
+                      rx="1"
+                      fill="#FF3D00"
+                    />
+                    <rect
+                      x="24"
+                      y="12"
+                      width="4"
+                      height="20"
+                      rx="1"
+                      fill="#2962FF"
+                    />
                   </svg>
                 </div>
-                <h3 className="text-white text-lg font-semibold mb-3">Host & Manage</h3>
-                <p className="text-[#888888] text-sm leading-relaxed">Create events, track live registrations, and manage capacity in real-time through a comprehensive dashboard.</p>
+                <h3 className="text-white text-lg font-semibold mb-3">
+                  Host & Manage
+                </h3>
+                <p className="text-[#888888] text-sm leading-relaxed">
+                  Create events, track live registrations, and manage capacity
+                  in real-time through a comprehensive dashboard.
+                </p>
               </div>
             </div>
           </div>
@@ -936,9 +1197,13 @@ export const SignInPage = ({
 
           {/* About section link area */}
           <div className="space-y-4">
-            <h3 className="text-white font-semibold text-sm uppercase tracking-widest">About gitEvent</h3>
+            <h3 className="text-white font-semibold text-sm uppercase tracking-widest">
+              About gitEvent
+            </h3>
             <p className="text-white/40 text-sm leading-relaxed">
-              gitEvent is a campus events platform built for students. Browse workshops, festivals, sports events and more. Host your own events and connect with your campus community.
+              gitEvent is a campus events platform built for students. Browse
+              workshops, festivals, sports events and more. Host your own events
+              and connect with your campus community.
             </p>
             <ul className="space-y-2 text-sm text-white/40">
               <li>🎓 Built for students &amp; clubs</li>
@@ -949,7 +1214,9 @@ export const SignInPage = ({
 
           {/* Contact section anchor */}
           <div id="contact" className="space-y-4">
-            <h3 className="text-white font-semibold text-sm uppercase tracking-widest">Contact Us</h3>
+            <h3 className="text-white font-semibold text-sm uppercase tracking-widest">
+              Contact Us
+            </h3>
             <ul className="space-y-3 text-sm text-white/40">
               <li className="flex items-center gap-2">
                 <span className="text-white/60">✉</span>
@@ -965,10 +1232,22 @@ export const SignInPage = ({
               </li>
             </ul>
             <div className="flex gap-3 mt-4">
-              <a href="https://github.com" target="_blank" rel="noreferrer"
-                className="px-4 py-2 rounded-full border border-white/10 text-white/50 hover:text-white hover:border-white/30 text-xs transition-colors">GitHub</a>
-              <a href="https://twitter.com" target="_blank" rel="noreferrer"
-                className="px-4 py-2 rounded-full border border-white/10 text-white/50 hover:text-white hover:border-white/30 text-xs transition-colors">Twitter</a>
+              <a
+                href="https://github.com"
+                target="_blank"
+                rel="noreferrer"
+                className="px-4 py-2 rounded-full border border-white/10 text-white/50 hover:text-white hover:border-white/30 text-xs transition-colors"
+              >
+                GitHub
+              </a>
+              <a
+                href="https://twitter.com"
+                target="_blank"
+                rel="noreferrer"
+                className="px-4 py-2 rounded-full border border-white/10 text-white/50 hover:text-white hover:border-white/30 text-xs transition-colors"
+              >
+                Twitter
+              </a>
             </div>
           </div>
         </div>
@@ -979,4 +1258,3 @@ export const SignInPage = ({
     </div>
   );
 };
-
